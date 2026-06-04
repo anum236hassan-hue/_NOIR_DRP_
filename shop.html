@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NØIR DRIP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background: white;
+  color: #fff;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ================= NAVBAR ================= */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: black;
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  animation: navDrop 1.2s ease forwards;
+}
+
+@keyframes navDrop {
+  from { transform: translateY(-80px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  animation: logoSlide 1s ease forwards;
+}
+
+@keyframes logoSlide {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+nav a {
+  margin-left: 25px;
+  font-weight: 600;
+  position: relative;
+  font-size: 16px;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #fff;
+  transition: 0.4s;
+}
+
+nav a:hover::after { width: 100%; }
+
+/* ================= HERO ================= */
+.hero {
+  height: 100vh;
+  position: relative;
+}
+
+.hero video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+}
+
+.hero-content h1 {
+  font-size: 56px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* ================= CARDS ================= */
+.cards-section {
+  padding: 120px 40px;
+}
+
+.cards-section h2 {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  transition: 0.4s;
+  text-align: center;
+  padding-bottom: 20px;
+  color: #111;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3; /* keeps images proportional */
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 15px 10px 5px;
+  font-size: 16px;
+}
+
+.card p {
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.card a button {
+  padding: 10px 26px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card a button:hover {
+  background: #333;
+  transform: scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #111;
+  padding: 60px 20px;
+  text-align: center;
+  color: #fff;
+}
+
+footer p {
+  opacity: 0.6;
+}
+
+footer .social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+footer .social-links a {
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s;
+  position: relative;
+  font-size: 14px;
+}
+
+footer .social-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background: #fff;
+  transition: 0.4s;
+}
+
+footer .social-links a:hover::after { width: 100%; }
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1024px){
+  header{padding:15px 30px;}
+  nav a{margin-left:20px;}
+  .cards-grid{gap:25px;}
+  .hero-content h1{font-size:48px;}
+  .hero-content p{font-size:16px;}
+}
+
+@media(max-width:768px){
+  header{flex-direction:column; gap:12px; padding:15px 20px;}
+  nav{justify-content:center; gap:18px; flex-wrap:wrap;}
+  nav a{margin:8px 15px;}
+  .hero{height:90vh;}
+  .hero-content h1{font-size:36px;}
+  .hero-content p{font-size:15px;}
+  .cards-section{padding:80px 5%;}
+  .cards-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px;}
+}
+
+@media(max-width:480px){
+  header h1{font-size:22px;}
+  nav a{font-size:14px; margin:5px 10px;}
+  .hero{height:85vh;}
+  .hero-content h1{font-size:28px;}
+  .hero-content p{font-size:14px;}
+  .cards-grid{grid-template-columns:1fr; gap:15px;}
+  .card h3{font-size:14px;}
+  .card p{font-size:13px;}
+  .card a button{font-size:12px; padding:6px 16px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NØIR DRIP</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="about us .html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <video src="https://video-previews.elements.envatousercontent.com/files/37c11bbb-f500-4c05-9abe-67cb544e49c0/video_preview_h264.mp4" autoplay muted loop></video>
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>OUR COLLECTIONS</h1>
+    <p>Premium Collection With Classic Vibes</p>
+  </div>
+</section>
+
+<section class="cards-section">
+  <h2>Accessories</h2>
+  <div class="cards-grid">
+    <!-- CARD EXAMPLES -->
+    <div class="card">
+      <img src="https://img.fantaskycdn.com/1bfd813daea2428b59ddc4d12af249fb_1024x.jpg" alt="Man Jacket">
+      <h3>Man Jacket</h3>
+      <p>$40</p>
+      <a href="contact.html?product=Man%20Jacket"><button>Add to Cart</button></a>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/a6/84/89/a684897fc592bd30f76626a4406d6aba.jpg" alt="Women Jacket">
+      <h3>Women Jacket</h3>
+      <p>$80</p>
+     <a href="contact.html?product=Women%20Jacket"><button>Add to Cart</button></a>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/2c/3b/ab/2c3bab9654dc995343f594c901346567.jpg" alt="Men Jeans">
+      <h3>Men Jeans</h3>
+      <p>$50</p>
+      <a href="contact.html?product=Men%20Jeans"><button>Add to Cart</button></a>
+    </div>
+
+
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/28/6c/e8/286ce87302d454a88f6342b68ce204db.jpg" alt="Sneakers">
+      <h3>Sneakers</h3>
+      <p>$70</p>
+      <a href="contact.html?product=Sneakers"><button>Add to Cart</button></a>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/7d/5b/23/7d5b234e03971b294d50eb9bd6085b5b.jpg" alt="Man Caps">
+      <h3>Man Caps</h3>
+      <p>$40</p>
+      <a href="contact.html?product=Man%20Caps"><button>Add to Cart</button></a>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/64/01/a4/6401a4cf31af7918f657ee5ad6a3c4d1.jpg" alt="Women Caps">
+      <h3>Women Caps</h3>
+      <p>$80</p>
+      <a href="contact.html?product=Women%20Caps"><button>Add to Cart</button></a>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/e0/1f/1e/e01f1e0e44370bd0361cc1a0c06e0fa6.jpg" alt="Man Scarf">
+      <h3>Man Scarf</h3>
+      <p>$20</p>
+      <a href="contact.html?product=Man%20Scarf"><button>Add to Cart</button></a>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/11/2f/90/112f902a79bcdf0aa493308b3e22dc00.jpg" alt="Women Scarf">
+      <h3>Women Scarf</h3>
+      <p>$60</p>
+      <a href="contact.html?product=Women%20Scarf"><button>Add to Cart</button></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>NØIR DRIP</h2>
+  <p>© 2026 All Rights Reserved</p>
+  <div class="social-links">
+    <a href="https://instagram.com" target="_blank">Instagram</a>
+    <a href="https://twitter.com" target="_blank">Twitter</a>
+    <a href="https://facebook.com" target="_blank">Facebook</a>
+  </div>
+</footer>
+
+</body>
+</html>
